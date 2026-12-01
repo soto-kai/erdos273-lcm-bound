@@ -114,6 +114,17 @@ hardest was L = 8,454,045,600 (E2 split: 964/964 leaves, 4,908,325 nodes,
 
 ## How to reproduce
 
+**Repository encoding (GitHub copy only):** the large files under
+`data/` are stored in this repository as gzip + base64 text
+(`<name>.gz.b64`; see `DATA-ENCODING.md`). Decode them first — the
+commands below use the original file names:
+
+```bash
+for f in data/*.gz.b64; do base64 -d "$f" | gunzip > "${f%.gz.b64}"; done
+```
+
+After decoding, every file's SHA-256 matches `MANIFEST.sha256`.
+
 Requirements: a C++17 compiler (g++), Python 3. All commands below run in
 a directory laid out as `code/` → binaries beside the sources and `data/`
 beside it (the scripts resolve paths relative to themselves; the layout of

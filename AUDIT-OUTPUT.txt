@@ -11,3 +11,13 @@ AUDIT PASS
 --- end output ---
 exit_code: 0
 finished: 2026-12-01T13:24:07+00:00
+
+=== WINDOW [1e9, 2e9) AUDIT ===
+command: python3 code/audit_window.py data/cand_2e9.txt --e1 data/exact2e9_e1_s0.tsv data/exact2e9_e1_s1.tsv --e2 data/exact2e9_e2_s0.tsv data/exact2e9_e2_s1.tsv (run against the packaged data, 2026-12-01)
+--- output ---
+candidates: 100327 (distinct 100327) sha256=fece29f0f31a8353120dfec6ea269fe34caa628fb1fa48dac5bf354e17964937
+E1 engines=['qdfs_cpp_stab_eo'] judged=100327 missing=0 extra=0 conflicts=0 verdicts={'NO_COVERING': 100327} total_nodes=919254 max_nodes=96891 @L=1470268800
+E2 engines=['qdfs_indep_eo_stab'] judged=100327 missing=0 extra=0 conflicts=0 verdicts={'NO_COVERING': 100327} total_nodes=1774655 max_nodes=209293 @L=1470268800
+AUDIT PASS
+--- end output ---
+exit_code: 0
