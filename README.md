@@ -216,6 +216,8 @@ identified here by hash so they can be fetched/verified on request:
 | `cand_1e10_K100_stats.tsv` | 17,573,909 B | `8be778db...dada` | byte-identical to `cand_1e10_stats.tsv` |
 | `cand_2e9_K50.txt` | 1,103,597 B | `fece29f0...4937` | byte-identical to `cand_2e9.txt` (sieve K=50 regeneration) |
 | `cand_2e9_stats.tsv` / `cand_2e9_K50_stats.tsv` | 3,445,960 B each | `55eb4ebb...5de` | per-candidate sieve statistics |
+| `cand_2e9_s0.txt` | 551,804 B | `e8460d26...d9b9` | candidate shard 0 of the [10^9, 2·10^9) window (partition of `cand_2e9.txt`) |
+| `cand_2e9_s1.txt` | 551,793 B | `c518f684...3d07` | candidate shard 1 of the [10^9, 2·10^9) window (partition of `cand_2e9.txt`) |
 | `data/split/8821612800.log` | 958,362 B | — | full split-runner log; summary shipped instead |
 | `data/split/8454045600.log` | 54,937 B | — | full split-runner log; DONE line quoted in the summary |
 

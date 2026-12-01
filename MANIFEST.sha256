@@ -1,6 +1,6 @@
 28b49a30364650126fe7d3a52c182d34416a12ae4db1d8040878e68bfbdb1718  ./AUDIT-OUTPUT.txt
 813d84a6f0cd00dcb88b01fcccef23e569a546b2cf9da1703bb32de1e4d76d40  ./BUILD-NOTES.md
-a066f2394c81b172fb1d708db7c7ac6fb2b1292079db7377ad4f57df54f85d18  ./README.md
+bb378cebe8dfb207849afeca798e45c54ca005fe66d276a9afc22dee76ff213f  ./README.md
 fc2465b6b33eb14ea5bc4f3e3e1ef53047916e347666f80938eebb64fc326322  ./code/audit_1e10.sh
 360b8e6f7aeb751798f8e23ca39d0673eda6732c2fa535bcf5dabca66d92d09c  ./code/audit_window.py
 83a4d9b2e950ec7b91d51264be32c73f00515968dbdcbefeed42a6a593b9bd2c  ./code/cand_sieve.cpp
