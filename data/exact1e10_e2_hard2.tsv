@@ -1,0 +1,2 @@
+L	engine	verdict	nodes	wall_s	note
+8821612800	qdfs_indep_eo_stab_split	NO_COVERING	6390673	2900.1	split k0=6 kref=2 timeout=300; leaves=13480/13480; nodes_ok=6371241; enum_nodes=19432; max_leaf_nodes=70912; runner DONE line in logs/e2split_8821612800.log (elapsed=2900.1s is the final resumed segment only; total wall spans multiple resumed segments across runtime restarts)

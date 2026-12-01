@@ -1,0 +1,13 @@
+=== AUDIT RE-RUN ===
+command: ./audit_1e10.sh (run in ~/workspace/erdos273/claude-r3)
+started: 2026-12-01T13:24:01+00:00
+--- output ---
+shard partition: OK
+sieve K=200 vs K=100: byte-identical
+candidates: 502872 (distinct 502872) sha256=3cb121f43204dff731ed3899fdfaeb274bd2fbca6dbf83936c1ab9423a3033c1
+E1 engines=['qdfs_cpp_stab_eo'] judged=502872 missing=0 extra=0 conflicts=0 verdicts={'NO_COVERING': 502872} total_nodes=12373702 max_nodes=2548883 @L=8821612800
+E2 engines=['qdfs_indep_eo_stab', 'qdfs_indep_eo_stab_split'] judged=502872 missing=0 extra=0 conflicts=0 verdicts={'NO_COVERING': 502872} total_nodes=26658693 max_nodes=6390673 @L=8821612800
+AUDIT PASS
+--- end output ---
+exit_code: 0
+finished: 2026-12-01T13:24:07+00:00

@@ -1,0 +1,19 @@
+Split-run summary for L = 8821612800 (E2 split engine, qdfs_indep_eo_split)
+Source: claude-r3/data/split/8821612800.log (958,362 bytes, append-only runner log; not copied in full)
+Runner: python3 run_split.py 8821612800 --log data/split/8821612800.log --k0 6 --kref 2 --timeout 300 --workers 2
+
+ENUM records: 63
+RES records:  13542  breakdown: {'NO_COVERING': 13480, 'TIMEOUT': 62}
+  (TIMEOUT records are intermediate: every timed-out chunk was re-split and
+   eventually resolved NO_COVERING; timeouts are never used as verdicts.)
+
+Final runner DONE line (from claude-r3/logs/e2split_8821612800.log):
+DONE L=8821612800 verdict=NO_COVERING {"leaves": 13480, "done": 13480, "nodes_ok": 6371241, "nodes_wasted": 0, "enum_nodes": 19432, "max_leaf_nodes": 70912} elapsed=2900.1s
+  (elapsed is the final resumed segment only; total wall time spans several
+   resumed segments across runtime restarts.)
+
+Recorded verdict (data/exact1e10_e2_hard2.tsv):
+8821612800  qdfs_indep_eo_stab_split  NO_COVERING  nodes=6390673 (= nodes_ok 6371241 + enum_nodes 19432)
+
+For comparison, the other hard case L = 8454045600 (log: data/split/8454045600.log, 54,937 bytes):
+DONE L=8454045600 verdict=NO_COVERING {"leaves": 964, "done": 964, "nodes_ok": 4906580, "nodes_wasted": 0, "enum_nodes": 1745, "max_leaf_nodes": 85572} elapsed=4997.3s
