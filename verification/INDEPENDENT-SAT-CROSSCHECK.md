@@ -31,7 +31,7 @@ against the spec line by line.
    encodings identical: std L ∈ {24, 36, 48, 60, 72, 96, 120} and direct3
    L ∈ {12, 24, 36, 60} all NO_COVERING by both methods (L=120 std required
    raising brute's cap: ∏(m+1) = 388,042,655, exhausted, NO_COVERING).
-   Note direct3 L=60 has S = 1.225 ≥ 1, so this is a nontrivial negative.
+   Note direct3 L=60 has S = 69/60 = 1.15 ≥ 1, so this is a nontrivial negative.
 2. **Positive (SAT) direction — PASS.** `satcheck 360 direct3` returns
    COVERING; three different valid coverings were produced across runs, each
    confirmed by `verify_cover.py` (ok: true) and by the checker's internal
