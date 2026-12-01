@@ -6,7 +6,7 @@ repository rejects multi-megabyte request bodies. The content is
 byte-identical to the original files after decoding:
 
 ```sh
-base64 -d data/exact1e10_e2_s0.tsv.gz.b64 | gunzip > exact1e10_e2_s0.tsv
+base64 -d data/exact1e10_e2_s0.tsv.gz.b64 | gunzip > data/exact1e10_e2_s0.tsv
 ```
 
 The SHA-256 of every decoded file matches the corresponding entry in
