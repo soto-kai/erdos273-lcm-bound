@@ -6,7 +6,7 @@ code and no search framework with the production engines (E1/E2 quotient-torus
 DFS in `claude-r3/`).
 
 **Method.** A SAT checker written from the problem specification only
-(BRIEF.md: distinct moduli, each m = p−1 for a prime p ≥ 5; per candidate L,
+(BRIEF-CHECKER.md: distinct moduli, each m = p−1 for a prime p ≥ 5; per candidate L,
 pool(L) = {m | L : m ≥ 4, m+1 prime}; question = does a subset of pool(L) with
 one residue class per chosen modulus cover Z_L?). The checker was written by
 Antigravity (Gemini) under a brief that restricted it to this directory; it did
@@ -63,9 +63,9 @@ were computed for all 32 (`sample_encoding_dims.json`):
 |---|---|---|---|---|
 | 8,821,612,800 (mandated) | 615 | 6,140,979,698 | 8,821,612,800 | 5.43·10¹² |
 | 8,454,045,600 (mandated) | 607 | 15,109,529,998 | 8,454,045,600 | 5.13·10¹² |
-| cheapest of the 30 random | 96 | 2,740,343,324 | 5,727,546,720 | 4.09·10¹¹ |
+| 6,819,780,240 (cheapest of the 30 random) | 60 | 2,106,237,310 | 6,819,780,240 | 4.09·10¹¹ |
 
-Every sample member needs ≥ 4·10¹¹ literals and ≥ 2.7·10⁹ variables — five-plus
+Every sample member needs ≥ 4.09·10¹¹ point literals and ≥ 1.55·10⁹ one-hot variables — five-plus
 orders of magnitude beyond the largest instance this checker even generated
 (1.3·10⁷ clauses), which itself did not solve. CNF generation alone is
 infeasible; **no new-window candidate was run**. The same applies to the

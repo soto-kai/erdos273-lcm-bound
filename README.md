@@ -72,7 +72,7 @@ pool(L) = {m : m | L, m ≥ 4, m+1 prime} whose union is all of ℤ_L.
    residue choices on the *quotient torus*: at a search node where the
    placed moduli have lcm D | L, the uncovered set in ℤ_L is the exact
    pullback of the uncovered set in ℤ_D, and all counting is exact integer
-   arithmetic (no floating point, no LP). The engines were written
+   arithmetic (no floating point, no external LP solver). The engines were written
    independently and share no code:
    - **E1** (`code/qdfs.cpp`, engine name `qdfs_cpp_stab_eo`): quotient-torus
      DFS with exact translation-stabilizer symmetry reduction and an
@@ -180,6 +180,11 @@ elapsed calendar time was longer):
 | [5·10^9, 10^10) | E1 | 502,872 | 12,373,702 | ≈ 6,177 s |
 | [5·10^9, 10^10) | E2 | 502,872 | 26,658,693 | ≈ 31,054 s (incl. both hard cases) |
 
+Note: the wall times are sums of the verdict files' `wall_s` column. For
+the hardest candidate (L = 8,821,612,800), E2's recorded 2,900.1 s covers
+only the final resumed segment, so the true cumulative compute for that
+row is larger than the sum shown.
+
 ## Data file inventory (`data/`)
 
 | file | contents |
@@ -221,7 +226,9 @@ third, independently written checker: a flat SAT encoding (CaDiCaL) built
 from the problem specification only, sharing no code and no search
 framework with E1/E2. It agreed with the production verdicts on **every**
 case it could decide: brute-force agreement on 11/11 small cases, a
-verified covering at L = 360 (positive control), and NO_COVERING up to
+verified covering at L = 360 under the checker's direct3 relaxation
+(positive control; direct3 extends the pool to p ≥ 3 — under the
+problem's p ≥ 5 pool both engines report NO_COVERING at L = 360), and NO_COVERING up to
 L = 720 (density-strengthened encoding). It could **not** scale to the
 window — the flat encoding of even the cheapest sampled window candidate
 needs ≳ 4·10^11 literals — so the window-scale result itself is *not*
@@ -238,8 +245,9 @@ production result was found anywhere.
    independent implementations, but both use the quotient-torus reduction
    with translation stabilization and exact counting bounds. A conceptual
    error in that shared framework would *not* be caught by the dual-engine
-   agreement. Mitigations on record: both engines reproduce the classical
-   Selfridge covering at L = 360 and the previously published windows;
+   agreement. Mitigations on record: the SAT cross-check reproduces the
+   classical Selfridge covering at L = 360 (under its direct3
+   relaxation), and both engines reproduce the previously published windows;
    the split engine was validated against the unsplit engine with an exact
    node-count identity; and the framework-free SAT cross-check above
    agrees on all small cases it can decide.
