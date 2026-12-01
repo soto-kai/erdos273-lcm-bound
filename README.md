@@ -123,36 +123,46 @@ commands below use the original file names:
 for f in data/*.gz.b64; do base64 -d "$f" | gunzip > "${f%.gz.b64}"; done
 ```
 
-After decoding, every file's SHA-256 matches `MANIFEST.sha256`.
+After decoding, the SHA-256 of every file listed in `MANIFEST.sha256`
+matches its entry there.
 
-Requirements: a C++17 compiler (g++), Python 3. All commands below run in
-a directory laid out as `code/` → binaries beside the sources and `data/`
-beside it (the scripts resolve paths relative to themselves; the layout of
-this package matches after copying `code/*` and `data/*` into one working
-directory, or run the audit directly against copies arranged the same way).
+Requirements: a C++17 compiler (g++), Python 3.
+
+**Step 1 — audit either window directly (self-contained).** From the
+repository root, after decoding:
 
 ```bash
-# Build
+python3 code/audit_window.py data/cand_1e10.txt \
+  --e1 data/exact1e10_e1_s0.tsv data/exact1e10_e1_s1.tsv \
+  --e2 data/exact1e10_e2_s0.tsv data/exact1e10_e2_s1.tsv \
+       data/exact1e10_e2_hard.tsv data/exact1e10_e2_hard2.tsv
+python3 code/audit_window.py data/cand_2e9.txt \
+  --e1 data/exact2e9_e1_s0.tsv data/exact2e9_e1_s1.tsv \
+  --e2 data/exact2e9_e2_s0.tsv data/exact2e9_e2_s1.tsv
+# both expected: "AUDIT PASS", exit code 0
+```
+
+**Step 2 — full audit script and engines (working layout).** The
+remaining scripts resolve paths relative to themselves and expect the
+code files and a `data/` directory side by side:
+
+```bash
+mkdir work && cp code/* work/ && cp -r data work/ && cd work
+
+bash audit_1e10.sh     # full audit of the 10^10 window
+                       # NOTE: its sieve byte-comparison step needs three
+                       # files not shipped in this package
+                       # (data/cand_1e10_K100.txt, data/cand_1e10_stats.tsv,
+                       #  data/cand_1e10_K100_stats.tsv) and stops there;
+                       # the shard-partition check before it prints OK, and
+                       # Step 1 above is the self-contained core audit.
+
+# Build the engines
 g++ -O3 -march=native -std=c++17 qdfs.cpp           -o qdfs
 g++ -O3               -std=c++17 qdfs_indep_eo.cpp  -o qdfs_indep_eo
 g++ -O3               -std=c++17 qdfs_indep_eo_split.cpp -o qdfs_indep_eo_split
 g++ -O3 -march=native -std=c++17 cand_sieve.cpp     -o cand_sieve
 g++ -O3 -march=native -std=c++17 cand_sieve_v2.cpp  -o cand_sieve_v2
-
-# Full audit of the 10^10 window against the shipped verdict files
-./audit_1e10.sh        # expected: "AUDIT PASS", exit code 0
-                       # (its sieve byte-comparison step needs the two
-                       #  excluded stats files listed below; the core
-                       #  audit_window.py check runs without them)
-
-# Audit of either window directly
-python3 audit_window.py data/cand_1e10.txt \
-  --e1 data/exact1e10_e1_s0.tsv data/exact1e10_e1_s1.tsv \
-  --e2 data/exact1e10_e2_s0.tsv data/exact1e10_e2_s1.tsv \
-       data/exact1e10_e2_hard.tsv data/exact1e10_e2_hard2.tsv
-python3 audit_window.py data/cand_2e9.txt \
-  --e1 data/exact2e9_e1_s0.tsv data/exact2e9_e1_s1.tsv \
-  --e2 data/exact2e9_e2_s0.tsv data/exact2e9_e2_s1.tsv
 
 # Re-decide a single candidate from scratch (example)
 ./qdfs direct 50000000 100000 stab eo 8821612800   # E1 (slow: ~2.5M nodes)
@@ -165,8 +175,8 @@ elapsed calendar time was longer):
 
 | window | engine | candidates | total nodes | summed wall time |
 |---|---|---|---|---|
-| [10^9, 2·10^9) | E1 | 100,327 | — | ≈ 340 s |
-| [10^9, 2·10^9) | E2 | 100,327 | — | ≈ 1,665 s |
+| [10^9, 2·10^9) | E1 | 100,327 | 919,254 | ≈ 340 s |
+| [10^9, 2·10^9) | E2 | 100,327 | 1,774,655 | ≈ 1,665 s |
 | [5·10^9, 10^10) | E1 | 502,872 | 12,373,702 | ≈ 6,177 s |
 | [5·10^9, 10^10) | E2 | 502,872 | 26,658,693 | ≈ 31,054 s (incl. both hard cases) |
 

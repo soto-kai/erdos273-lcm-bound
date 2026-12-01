@@ -43,4 +43,4 @@
 ## 注意点
 - このパッケージは、所有者の承認を得て 2026-12-01 に GitHub の公開リポジトリ https://github.com/soto-kai/erdos273-lcm-bound へ公開した（大容量ファイルは送信経路の上限のため gzip+base64 形式、復号手順はリポジトリの DATA-ENCODING.md）。erdosproblems.com への更新連絡と arXiv 投稿は未実施。
 - 主張の留保（計算機証明であり形式検証ではない、E1/E2 は商トーラス還元という同じ数学的枠組みを共有、SAT 独立検証は窓規模に到達していない）は README の Caveats 節に明記済み。
-- `MANIFEST.sha256` はパッケージ内全ファイル（MANIFEST 自体を除く）の sha256。
+- `MANIFEST.sha256` はパッケージ内全ファイル（MANIFEST 自体を除く）の sha256。なお GitHub リポジトリには、パッケージ外の案内ファイル DATA-ENCODING.md が追加されており、同ファイルはマニフェストの対象外。

@@ -52,7 +52,7 @@ against the spec line by line.
    size within the budget. This is a solver-scaling limit, not a disagreement:
    no run ever produced a covering or a contradictory verdict.
 
-## New window [2·10⁹, 10¹⁰) — sample attempted, encoding-infeasible
+## New window [5·10⁹, 10¹⁰) — sample attempted, encoding-infeasible
 
 Sample recorded in `sample_1e10.json` (seed 27310): the two mandated
 candidates L=8,821,612,800 and L=8,454,045,600 plus 30 random candidates from
@@ -97,6 +97,10 @@ included; validation rests on the tiers above.
 - `sample_1e10.json` — recorded sample (seed 27310).
 - `sample_encoding_dims.json` — per-candidate encoding dimensions.
 - `baseline_55440.log`, `strength240_55440.log` — run logs (JSON lines).
+
+(The files listed in this section are the cross-check's working files;
+they remain in the author's working archive and are not shipped in this
+package. This report is the shipped record of the cross-check.)
 
 Compute used: within the 4 machine-hour cap (checker authoring ≈ 36 min;
 solver runs ≈ 46 min wall, plus analysis).
